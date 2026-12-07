@@ -28,7 +28,12 @@ export function niveles(): Promise<Map<string, Nivel>> {
         // URL para las A, así que "ambos" tiene que significar que existe.
         ambos: brechaDe(externos) !== null,
         ultimo: Math.max(0, ...fuentesDe(externos).map((f) => f.total)),
-        conTrafico: trafico.has(n.slug),
+        // Las obras fusionadas heredan el tráfico medido en su slug anterior:
+        // GSC reporta impresiones al slug viejo (el que estaba indexado) y
+        // `con-trafico.json` guarda ese. Sin esta herencia, una obra top que se
+        // fusionó quedaba como cola fría y entraba a noindex — el gran
+        // culpable del desplome de tráfico de noviembre 2026.
+        conTrafico: trafico.has(n.slug) || (n.slugsAntiguos ?? []).some((s) => trafico.has(s)),
       });
     }
     // 2) La cola fría se libera por antigüedad (creada_en asc) hasta LOTE_B_FRIA.

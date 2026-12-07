@@ -53,7 +53,7 @@ export const MIN_CAPITULOS = 5;
  * fusionadas en una con ambos— se vuelve A sola en el siguiente build, con prioridad.
  */
 export const LOTE_INICIO = '2026-11-03'; // ~4 semanas tras el deploy: deja indexar las A
-export const LOTE_POR_SEMANA = 300; // 10.680 / 300 ≈ 36 semanas (~8 meses) para completar
+export const LOTE_POR_SEMANA = 1000; // subido de 300 el 2026-12-07 tras el incidente de seguridad: Google reindexó tras limpiar Monetag y lo que ahora quema el presupuesto de rastreo es la cola fría atascada; 10.680 / 1000 ≈ 11 semanas para completar
 
 /** Cuántas de cola fría liberar a fecha `ahora`. Pura y testable. */
 export function cuantasLiberar(total: number, ahora: number = Date.now()): number {
